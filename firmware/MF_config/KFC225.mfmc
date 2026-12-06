@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <ModuleType>KFC225</ModuleType>
+  <ModuleName>KFC225</ModuleName>
+  <PowerSavingTime>600</PowerSavingTime>
+  <CustomDevice Name="KFC225 Display" CustomType="KFC225" Pins="17|20|21" Config="">
+    <ConfiguredPins>
+      <string>17</string>
+      <string>20</string>
+      <string>21</string>
+    </ConfiguredPins>
+  </CustomDevice>
+  <Output Name="Backlight" Pin="10" />
+  <Output Name="LED_pitch" Pin="11" />
+  <Output Name="LED_roll" Pin="12" />
+  <Button Name="YD" Pin="16" />
+  <Button Name="AP" Pin="15" />
+  <Button Name="FD" Pin="14" />
+  <Button Name="HDG" Pin="13" />
+  <Button Name="NAV" Pin="9" />
+  <Button Name="APR" Pin="8" />
+  <Button Name="REV" Pin="7" />
+  <Button Name="ALT" Pin="6" />
+  <Button Name="DN" Pin="5" />
+  <Button Name="UP" Pin="28" />
+  <Button Name="ARM" Pin="27" />
+  <Button Name="VS" Pin="26" />
+  <Button Name="ALTSEL_PUSH" Pin="2" />
+  <Encoder Name="ALTSEL_OUT" PinLeft="3" PinRight="4" EncoderType="0" />
+  <Encoder Name="ALTSEL_IN" PinLeft="0" PinRight="1" EncoderType="0" />
+</Config>

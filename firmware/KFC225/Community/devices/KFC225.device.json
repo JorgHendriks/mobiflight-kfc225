@@ -1,0 +1,110 @@
+{
+  "$schema": "./mfdevice.schema.json",
+  "Info": {
+    "Label": "KFC225 Display",
+    "Type": "KFC225",
+    "Author": "Jorg Hendriks",
+    "URL": "https://github.com/JorgHendriks/mobiflight-kfc225",
+    "Version": "1.0.0"
+  },
+  "Config": {
+    "Pins": [
+      "CS (recommend 17)",
+      "DC (recommend 20)",
+      "Reset (recommend 21)"
+    ],
+    "isI2C": false
+  },
+  "MessageTypes": [
+    {
+      "id": 0,
+      "label": "lat_act_txt",
+      "description": "Active lateral mode text (ROL, HDG, NAV, APR, REV)"
+    },
+    {
+      "id": 1,
+      "label": "lat_arm_txt",
+      "description": "Armed lateral mode text (NAV, APR, REV)"
+    },
+    {
+      "id": 2,
+      "label": "lat_arm_bool",
+      "description": "Lateral ARM annunciator (1 = Show, 0 = Hide)"
+    },
+    {
+      "id": 3,
+      "label": "vert_act_txt",
+      "description": "Active vertical mode text (PIT, VS, ALT, GS)"
+    },
+    {
+      "id": 4,
+      "label": "vert_arm_txt",
+      "description": "Armed vertical mode text (ALT, GS)"
+    },
+    {
+      "id": 5,
+      "label": "vert_arm_bool",
+      "description": "Vertical ARM annunciator (1 = Show, 0 = Hide)"
+    },
+    {
+      "id": 6,
+      "label": "alt_alert_bool",
+      "description": "Altitude ALERT annunciator (1 = Show, 0 = Hide)"
+    },
+    {
+      "id": 7,
+      "label": "ap_act_bool",
+      "description": "AP active annunciator (1 = Show, 0 = Hide)"
+    },
+    {
+      "id": 8,
+      "label": "yd_act_bool",
+      "description": "YD active annunciator (1 = Show, 0 = Hide)"
+    },
+    {
+      "id": 9,
+      "label": "alt_vs_val",
+      "description": "Selected altitude (FT) or vertical speed (FPM) numeric value"
+    },
+    {
+      "id": 10,
+      "label": "unit_ft_bool",
+      "description": "FT unit annunciator (1 = Show, 0 = Hide)"
+    },
+    {
+      "id": 11,
+      "label": "unit_fpm_bool",
+      "description": "FPM unit annunciator (1 = Show, 0 = Hide)"
+    },
+    {
+      "id": 12,
+      "label": "pt_up_bool",
+      "description": "Pitch Trim UP annunciator (1 = Show, 0 = Hide)"
+    },
+    {
+      "id": 13,
+      "label": "pt_dn_bool",
+      "description": "Pitch Trim DOWN annunciator (1 = Show, 0 = Hide)"
+    },
+    {
+      "id": 14,
+      "label": "unit_hpa_bool",
+      "description": "HPA unit annunciator (1 = Show, 0 = Hide)"
+    },
+    {
+      "id": 15,
+      "label": "unit_in_bool",
+      "description": "IN unit annunciator (1 = Show, 0 = Hide)"
+    },
+    {
+      "id": 16,
+      "label": "unit_hg_bool",
+      "description": "HG unit annunciator (1 = Show, 0 = Hide)"
+    },
+    {
+      "id": 17,
+      "label": "self_test_bool",
+      "description": "Display self-test all segments (1 = Test ON, 0 = Normal)"
+    }
+  ]
+}

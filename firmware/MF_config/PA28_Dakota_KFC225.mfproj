@@ -1,0 +1,553 @@
+{
+  "Name": "KFC225",
+  "ConfigFiles": [
+    {
+      "Label": "KFC225",
+      "ReferenceOnly": false,
+      "EmbedContent": true,
+      "ConfigItems": [
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "0",
+              "Value": "(A:AUTOPILOT HEADING LOCK, Bool) if{ 2 } els{ (A:AUTOPILOT BANK HOLD, Bool) (A:AUTOPILOT WING LEVELER, Bool) or if{ 1 } els{ (A:AUTOPILOT BACKCOURSE HOLD, Bool) if{ 5 } els{ (A:AUTOPILOT APPROACH HOLD, Bool) if{ 4 } els{ (A:AUTOPILOT NAV1 LOCK, Bool) if{ 3 } els{ 0 } } } } }\n",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 2.0
+          },
+          "Device": {
+            "Name": "KFC225 Display",
+            "CustomName": "KFC225 Display",
+            "MessageType": 0,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "GUID": "11111111-1111-1111-1111-111111111101",
+          "Active": true,
+          "Name": "lat_act_txt",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "if($=1,'ROL',\nif($=2,'HDG',\nif($=3,'NAV',\nif($=4,'APR',\nif($=5,'REV',\nif($=6,'GS ','   '))))))",
+                "Active": true
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "0",
+              "Value": "(A:AUTOPILOT HEADING LOCK, Bool) (A:AUTOPILOT BANK HOLD, Bool) (A:AUTOPILOT WING LEVELER, Bool) or or if{ (A:AUTOPILOT BACKCOURSE HOLD, Bool) if{ 5 } els{ (A:AUTOPILOT APPROACH HOLD, Bool) (A:AUTOPILOT APPROACH ARM, Bool) or if{ 4 } els{ (A:AUTOPILOT NAV1 LOCK, Bool) if{ 3 } els{ 0 } } } } els{ (A:AUTOPILOT GLIDESLOPE ARM, Bool) (A:AUTOPILOT GLIDESLOPE ACTIVE, Bool) ! and if{ 6 } els{ 0 } }\n",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 2.0
+          },
+          "Device": {
+            "Name": "KFC225 Display",
+            "CustomName": "KFC225 Display",
+            "MessageType": 1,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "GUID": "11111111-1111-1111-1111-111111111102",
+          "Active": true,
+          "Name": "lat_arm_txt",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "if($=1,'ROL',\nif($=2,'HDG',\nif($=3,'NAV',\nif($=4,'APR',\nif($=5,'REV',\nif($=6,'GS ','   '))))))",
+                "Active": true
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "0",
+              "Value": "1",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "KFC225 Display",
+            "CustomName": "KFC225 Display",
+            "MessageType": 2,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "GUID": "11111111-1111-1111-1111-111111111112",
+          "Active": true,
+          "Name": "lat_arm_bool",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "if('#'!='   ',1,0)",
+                "Active": true
+              }
+            ]
+          },
+          "ConfigRefs": [
+            {
+              "Active": true,
+              "Ref": "11111111-1111-1111-1111-111111111102",
+              "Placeholder": "#",
+              "TestValue": "NAV"
+            }
+          ]
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "0",
+              "Value": "(A:AUTOPILOT MASTER, Bool) (A:AUTOPILOT FLIGHT DIRECTOR ACTIVE, Bool) or if{ (A:AUTOPILOT GLIDESLOPE ACTIVE, Bool) if{ 4 } els{ (A:AUTOPILOT ALTITUDE LOCK, Bool) if{ 3 } els{ (A:AUTOPILOT GLIDESLOPE ARM, Bool) (A:AUTOPILOT VERTICAL HOLD, Bool) (A:AUTOPILOT PITCH HOLD, Bool) or and if{ 3 } els{ (A:AUTOPILOT VERTICAL HOLD, Bool) if{ 2 } els{ 1 } } } } } els{ 0 }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 3.0
+          },
+          "Device": {
+            "Name": "KFC225 Display",
+            "CustomName": "KFC225 Display",
+            "MessageType": 3,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "GUID": "11111111-1111-1111-1111-111111111103",
+          "Active": true,
+          "Name": "vert_act_txt",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "if($=1,'PIT',if($=2,'VS ',if($=3,'ALT',if($=4,'GS ','   '))))",
+                "Active": true
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "0",
+              "Value": "(A:AUTOPILOT VERTICAL HOLD, Bool)\n(A:AUTOPILOT PITCH HOLD, Bool)\nor\n(A:AUTOPILOT ALTITUDE LOCK VAR, Feet)\n(A:INDICATED ALTITUDE, Feet)\n- 1000 >=\nand\n(A:AUTOPILOT ALTITUDE LOCK, Bool) !\nand if{ 1 } els{ 0 }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "KFC225 Display",
+            "CustomName": "KFC225 Display",
+            "MessageType": 4,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "GUID": "11111111-1111-1111-1111-111111111104",
+          "Active": true,
+          "Name": "vert_arm_txt",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "if($=1,'ALT',if($=2,'GS ','   '))",
+                "Active": true
+              }
+            ]
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "0",
+              "Value": "1",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "KFC225 Display",
+            "CustomName": "KFC225 Display",
+            "MessageType": 5,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "GUID": "11111111-1111-1111-1111-111111111113",
+          "Active": true,
+          "Name": "vert_arm_bool",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          },
+          "Modifiers": {
+            "Items": [
+              {
+                "Type": "Transformation",
+                "Expression": "if('#'!='   ',1,0)",
+                "Active": true
+              }
+            ]
+          },
+          "ConfigRefs": [
+            {
+              "Active": true,
+              "Ref": "11111111-1111-1111-1111-111111111104",
+              "Placeholder": "#",
+              "TestValue": "GS"
+            }
+          ]
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "0",
+              "Value": "(A:INDICATED ALTITUDE, Feet) (A:AUTOPILOT ALTITUDE LOCK VAR, Feet) - abs s0 200 >= l0 1000 <= and if{ (A:AUTOPILOT ALTITUDE LOCK, Bool) if{ (E:SIMULATION TIME, Seconds) 2 * flr 2 % 0 == if{ 1 } els{ 0 } } els{ 1 } } els{ 0 }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "KFC225 Display",
+            "CustomName": "KFC225 Display",
+            "MessageType": 6,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "GUID": "11111111-1111-1111-1111-111111111105",
+          "Active": true,
+          "Name": "alt_alert_bool",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "0",
+              "Value": "(A:AUTOPILOT MASTER, Bool) if{ 1 (>L:MF_KFC225_AP_WAS_ON) 1 } els{ (L:MF_KFC225_AP_WAS_ON, Bool) if{ 0 (>L:MF_KFC225_AP_WAS_ON) (E:SIMULATION TIME, Seconds) (>L:MF_KFC225_AP_DISC_TIME) } (L:MF_KFC225_AP_DISC_TIME, Seconds) 0 > (E:SIMULATION TIME, Seconds) (L:MF_KFC225_AP_DISC_TIME, Seconds) - 5 < and if{ (E:SIMULATION TIME, Seconds) 2 * flr 2 % 0 == if{ 1 } els{ 0 } } els{ 0 } }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "KFC225 Display",
+            "CustomName": "KFC225 Display",
+            "MessageType": 7,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "GUID": "11111111-1111-1111-1111-111111111106",
+          "Active": true,
+          "Name": "ap_act_bool",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "c0284b75-a789-43a8-849e-54af8d430259",
+              "Value": "(A:AUTOPILOT YAW DAMPER, Bool)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "KFC225 Display",
+            "CustomName": "KFC225 Display",
+            "MessageType": 8,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "GUID": "11111111-1111-1111-1111-111111111107",
+          "Active": true,
+          "Name": "yd_act_bool",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "0",
+              "Value": "(A:AUTOPILOT VERTICAL HOLD, Bool) s0 (L:MF_KFC225_VS_WAS_ON, Bool) ! l0 and if{ (E:SIMULATION TIME, Seconds) (>L:MF_KFC225_VS_TIMER) } l0 (>L:MF_KFC225_VS_WAS_ON) (B:AUTOPILOT_UP_PUSH) s1 (L:MF_KFC225_UP_WAS, Bool) ! l1 and l0 and if{ (E:SIMULATION TIME, Seconds) (>L:MF_KFC225_VS_TIMER) } l1 (>L:MF_KFC225_UP_WAS) (B:AUTOPILOT_DOWN_PUSH) s2 (L:MF_KFC225_DN_WAS, Bool) ! l2 and l0 and if{ (E:SIMULATION TIME, Seconds) (>L:MF_KFC225_VS_TIMER) } l2 (>L:MF_KFC225_DN_WAS) l0 (E:SIMULATION TIME, Seconds) (L:MF_KFC225_VS_TIMER, Seconds) - 3 < and if{ (A:AUTOPILOT VERTICAL HOLD VAR, Feet per minute) } els{ (A:AUTOPILOT ALTITUDE LOCK VAR, Feet) }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 10500.0
+          },
+          "Device": {
+            "Name": "KFC225 Display",
+            "CustomName": "KFC225 Display",
+            "MessageType": 9,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "GUID": "11111111-1111-1111-1111-111111111108",
+          "Active": true,
+          "Name": "alt_vs_val",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "0",
+              "Value": "(A:AUTOPILOT VERTICAL HOLD, Bool) (E:SIMULATION TIME, Seconds) (L:MF_KFC225_VS_TIMER, Seconds) - 3 < and if{ 0 } els{ 1 }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "KFC225 Display",
+            "CustomName": "KFC225 Display",
+            "MessageType": 10,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "GUID": "11111111-1111-1111-1111-111111111109",
+          "Active": true,
+          "Name": "unit_ft_bool",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "0",
+              "Value": "(A:AUTOPILOT VERTICAL HOLD, Bool) (E:SIMULATION TIME, Seconds) (L:MF_KFC225_VS_TIMER, Seconds) - 3 < and if{ 1 } els{ 0 }",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "KFC225 Display",
+            "CustomName": "KFC225 Display",
+            "MessageType": 11,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "GUID": "11111111-1111-1111-1111-111111111110",
+          "Active": true,
+          "Name": "unit_fpm_bool",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "cd7499df-0e38-469d-9c91-b0e79ff1c6e4",
+              "Value": "(A:AUTOPILOT AVAILABLE, Bool) (A:CIRCUIT AUTOPILOT ON, Bool) and if{ (L:AP_PWR_TIMER, Number) 0 == if{ (E:ABSOLUTE TIME, Seconds) (>L:AP_PWR_TIMER, Number) } (E:ABSOLUTE TIME, Seconds) (L:AP_PWR_TIMER, Number) - 3 < if{ 1 } els{ 0 } } els{ 0 (>L:AP_PWR_TIMER, Number) 0 }\n",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "KFC225 Display",
+            "CustomName": "KFC225 Display",
+            "MessageType": 17,
+            "Value": "$",
+            "Type": "CustomDevice"
+          },
+          "GUID": "59e41d9d-b2bc-497f-b12c-636bfe38fd8c",
+          "Active": true,
+          "Name": "power_on_self_test",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "-",
+              "Value": "",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 10.0
+          },
+          "Device": {
+            "Name": "Backlight",
+            "Pin": "Backlight",
+            "Brightness": 255,
+            "PwmMode": true,
+            "Type": "Output"
+          },
+          "GUID": "56f3fa72-3038-4be0-896b-f24bc2ac3cb8",
+          "Active": true,
+          "Name": "backlight",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "-",
+              "Value": "",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "LED_pitch",
+            "Pin": "LED_pitch",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "GUID": "00a9978d-1351-467c-b0ef-3ad26038f568",
+          "Active": true,
+          "Name": "led_pitch",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "-",
+              "Value": "",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 1,
+            "Float64": 1.0
+          },
+          "Device": {
+            "Name": "LED_roll",
+            "Pin": "LED_roll",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "GUID": "7e05f63b-5b84-4b65-86e5-4bfc2d0f3310",
+          "Active": true,
+          "Name": "led_roll",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "KFC225",
+            "Serial": "SN-E66540F0A3995D2B"
+          }
+        }
+      ]
+    }
+  ],
+  "Sim": "msfs",
+  "Aircraft": [],
+  "Features": {
+    "FSUIPC": false,
+    "ProSim": false
+  },
+  "_version": "0.11"
+}

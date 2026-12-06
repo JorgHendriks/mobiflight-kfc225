@@ -1,0 +1,15 @@
+﻿Id,Designator,Footprint,Quantity,Designation,Supplier and ref
+1,A1,RaspberryPi_Pico_Common_Unspecified,1,RaspberryPi_Pico,
+2,"D1, D2, D3",LED_D3.0mm_Clear,3,LED,
+3,EXT_LED1,PinHeader_2x01_P2.54mm_Vertical,1,TestPoint_2Pole,
+4,J1,PinSocket_2x08_P2.54mm_Vertical,1,Conn_01x16_Pin,
+5,Q1,SOT-23,1,BC847,
+6,Q2,SOT-23,1,AO3401A,
+7,"R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15",R_1206_3216Metric,15,220,
+8,R21,R_1206_3216Metric,1,4k7,
+9,R22,R_1206_3216Metric,1,10k,
+10,RE_ALT_SEL1,PEC11D4120FS0015,1,PEC11D-4120F-S0015,
+11,"SW1, SW2, SW3, SW4, SW7, SW8, SW9, SW10, SW11, SW12, SW13, SW14",SW_PUSH_LED_6mm_H7.2mm,12,SW_Push_LED_6p,
+,,"OLED display 3.12-inch, 256 x 64 pixels, SSD1322 controller",1,,
+,,"Female socket header | 20 pins, 2.54 mm pitch",2,,
+,,"Male pin header | 20 pins, 2.54 mm pitch",2
